@@ -10,6 +10,7 @@ import {
 } from '../site/site-content.mjs';
 import { resolveSiteConfig } from './site-config.mjs';
 import { GAME_PRACTICE } from '../site/practice-content.mjs';
+import { renderLesson } from '../site/game-lessons.mjs';
 import { renderGuideDiagram } from '../site/guide-diagrams.mjs';
 
 const REPOSITORY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -290,6 +291,7 @@ function renderLayout({ outputFile, head, activeNav, body, inlineHeadScript = ''
       ${renderFooter()}
     </div>
     <script type="module" src="${moduleHref(outputFile, 'src/static-site.ts')}"></script>
+    ${activeNav === 'games' ? `<script type="module" src="${moduleHref(outputFile, 'src/game-lessons.ts')}"></script>` : ''}
   </body>
 </html>
 `;
@@ -314,7 +316,7 @@ function renderPicture(game, className = '') {
 }
 
 function renderStaticGameCard(game) {
-  return `<article class="static-game-card" style="--game-accent: ${escapeHtml(GAME_ACCENTS[game.id])}">
+  return `<article class="static-game-card" data-card="${game.id}" style="--game-accent: ${escapeHtml(GAME_ACCENTS[game.id])}">
       ${renderPicture(game)}
       <p class="content-kicker">${escapeHtml(game.players)} · ${escapeHtml(game.duration)}</p>
       <h3>${escapeHtml(game.title)}</h3>
@@ -333,15 +335,20 @@ function renderEditorialGuideCard(guide) {
     .join(' · ');
   return `<article class="feature-card editorial-guide-card">
       <p class="content-kicker">${escapeHtml(guide.eyebrow)}</p>
-      <h3>${escapeHtml(guide.heading)}</h3>
+      <h3><a href="${sitePath(`guides/${guide.slug}/`)}">${escapeHtml(guide.heading)} ↗</a></h3>
       <p>${escapeHtml(guide.description)}</p>
       <p class="editorial-guide-card__meta">${escapeHtml(guide.readingTime)} · ${escapeHtml(relatedNames)}</p>
-      <a class="content-button" href="${sitePath(`guides/${guide.slug}/`)}">${escapeHtml(guide.heading)} 읽기</a>
+
     </article>`;
 }
 
+function renderHomeReading() {
+  return `<section class="section-block"><h2>한 판 해보니 궁금한 점</h2>
+  <div class="reading-index">${EDITORIAL_GUIDES.map((guide) => `<a href="${sitePath('guides/' + guide.slug + '/')}"><span>${escapeHtml(guide.heading)}</span><small>${escapeHtml(guide.readingTime)} ↗</small></a>`).join('')}</div>
+  <p class="section-more"><a class="content-button" href="${sitePath('guides/')}">전체 가이드 자료실 보기</a></p></section>`;
+}
 function renderEditorialGuideDirectory() {
-  return `<section class="section-block" data-editorial-guide-directory><h2>플레이를 더 쉽게 만드는 실전 가이드</h2><p class="section-intro">처음 고르는 게임부터 한 수 방어, 부스터 사용, 반응 기록과 추첨 과정까지 상황에 맞는 설명과 연습을 찾아보세요.</p><div class="feature-grid editorial-guide-grid">${EDITORIAL_GUIDES.map(renderEditorialGuideCard).join('')}</div><p class="section-more"><a class="content-button" href="${sitePath('guides/')}">전체 가이드 자료실 보기</a></p></section>`;
+  return `<section class="section-block" data-editorial-guide-directory><h2>플레이를 더 쉽게 만드는 실전 가이드</h2><p class="section-intro">처음 고르는 게임부터 한 수 방어, 부스터 사용, 반응 기록과 추첨 과정까지 필요한 내용을 골라 보세요.</p><div class="feature-grid editorial-guide-grid">${EDITORIAL_GUIDES.map(renderEditorialGuideCard).join('')}</div></section>`;
 }
 
 function renderArticleContents(sections) {
@@ -380,14 +387,13 @@ function renderGuideDirectory({ id, title, intro, groups, dataAttribute }) {
 }
 
 function renderDiscoveryGroups() {
-  return `<div class="article-body article-body--wide">${renderGuideDirectory({
-    id: 'find-a-game',
-    title: '인원과 분위기로 게임 찾기',
-    intro:
-      '원하는 플레이 방식부터 고르면 상세 규칙과 조작법을 확인한 뒤 바로 게임을 시작할 수 있습니다.',
-    groups: DISCOVERY_GROUPS,
-    dataAttribute: 'data-game-discovery',
-  })}</div>`;
+  return `<div data-game-discovery>
+      <div hidden class="filters" role="group" aria-label="플레이 방식으로 게임 고르기">
+        <button type="button" aria-pressed="true" data-filter="">전체 8종</button>
+        ${DISCOVERY_GROUPS.map((group) => `<button type="button" aria-pressed="false" data-filter="${group.games.join(' ')}">${escapeHtml(group.title)}</button>`).join('')}
+      </div>
+      <p class="visually-hidden" role="status"></p>
+    </div>`;
 }
 
 function renderItems(items) {
@@ -509,9 +515,8 @@ function renderRoot(outputFile) {
       </div>
       <div class="hero-art">${renderHeroPicture()}</div>
     </section>
-    <section class="section-block" id="games"><h2>8가지 게임 가이드</h2><p class="section-intro">제목과 규칙을 먼저 살펴보거나 바로 게임을 열 수 있습니다. 모든 링크는 JavaScript 없이도 이동합니다.</p><div class="static-game-grid">${GAME_CONTENT.map(renderStaticGameCard).join('')}</div></section>
-    ${renderEditorialGuideDirectory()}
-    ${renderDiscoveryGroups()}
+    <section class="section-block" id="games"><h2>8가지 게임 가이드</h2><p class="section-intro">바로 대결하거나 가이드에서 한 수 막기, 공의 각도, 추첨 확률을 먼저 연습해 보세요.</p>${renderDiscoveryGroups()}<div class="static-game-grid">${GAME_CONTENT.map(renderStaticGameCard).join('')}</div></section>
+    ${renderHomeReading()}
     <div class="article-body">${sections}</div>
     ${renderAdSlot()}`;
   return renderLayout({
@@ -599,7 +604,7 @@ function renderGameExperience(game) {
   if (!experience) throw new Error(`Missing first-hand guide evidence for ${game.id}.`);
   const sourceUrl = `${SITE_META.repositoryUrl}/blob/main/${experience.sourcePath}`;
   const testUrl = `${SITE_META.repositoryUrl}/blob/main/${experience.testPath}`;
-  return `<section data-game-experience><h2>한 판 따라하기</h2>${renderStringList(experience.walkthrough)}<h3>직접 구현하고 확인한 항목</h3>${renderStringList(experience.checks)}<p class="article-source-links"><a href="${escapeHtml(sourceUrl)}" rel="noopener noreferrer">${escapeHtml(game.title)} 판정 구현 보기</a><a href="${escapeHtml(testUrl)}" rel="noopener noreferrer">${escapeHtml(game.title)} 회귀 테스트 보기</a></p></section>`;
+  return `<section data-game-experience><h2>한 판 따라하기</h2>${renderStringList(experience.walkthrough)}<h3>판정이 궁금할 때 확인할 내용</h3>${renderStringList(experience.checks)}<p class="article-source-links"><a href="${escapeHtml(sourceUrl)}" rel="noopener noreferrer">${escapeHtml(game.title)} 판정 구현 보기</a><a href="${escapeHtml(testUrl)}" rel="noopener noreferrer">${escapeHtml(game.title)} 회귀 테스트 보기</a></p></section>`;
 }
 
 function renderGuide(game, outputFile) {
@@ -614,29 +619,31 @@ function renderGuide(game, outputFile) {
         <p class="content-kicker">${escapeHtml(game.genre)} · ${escapeHtml(game.players)}</p>
         <h1>${escapeHtml(game.seo.heading)}</h1>
         <p class="content-lead">${escapeHtml(game.longDescription)}</p>
-        <div class="content-actions"><a class="content-button content-button--primary" href="${sitePath(`play/#game/${game.id}`)}">${escapeHtml(game.title)} 바로 플레이</a><a class="content-button" href="${sitePath('fairness/')}">공정성 원칙</a></div>
+        <div class="content-actions"><a class="content-button content-button--primary" href="${sitePath(`play/#game/${game.id}`)}">${escapeHtml(game.title)} 바로 플레이</a><a class="content-button" href="#lesson">규칙 연습하기</a></div>
       </div>
       <div class="guide-icon" style="--accent: ${escapeHtml(GAME_ACCENTS[game.id])}">${renderPicture(game)}</div>
     </section>
+    ${renderLesson(game.id)}
+    <nav class="guide-jump" aria-label="게임 안내 바로가기"><a href="#controls">조작법</a><a href="#rules">규칙과 판정</a><a href="#screen">실제 화면</a><a href="#practice">상황별 팁</a><a href="#questions">자주 묻는 질문</a></nav>
     <div class="guide-facts">
       <article class="fact-card"><strong>인원</strong><p>${escapeHtml(game.players)}</p></article>
       <article class="fact-card"><strong>예상 시간</strong><p>${escapeHtml(game.duration)}</p></article>
       <article class="fact-card"><strong>장르</strong><p>${escapeHtml(game.genre)}</p></article>
       <article class="fact-card"><strong>지원 기기</strong><p>데스크톱·모바일 웹</p></article>
     </div>
-    <figure class="guide-media"><img class="guide-screenshot" src="${sitePath(`assets/screenshots/${game.id}.webp`)}" width="1280" height="720" loading="lazy" decoding="async" alt="${escapeHtml(`${game.title} 실제 게임 화면`)}" /><figcaption>${escapeHtml(GAME_PRACTICE[game.id].caption)}</figcaption></figure>
+    <figure class="guide-media" id="screen"><img class="guide-screenshot" src="${sitePath(`assets/screenshots/${game.id}.webp`)}" width="1280" height="720" loading="lazy" decoding="async" alt="${escapeHtml(`${game.title} 실제 게임 화면`)}" /><figcaption>${escapeHtml(GAME_PRACTICE[game.id].caption)}</figcaption></figure>
     <div class="article-body">
       <section data-game-use-cases><h2>이런 때 추천합니다</h2><p>${escapeHtml(game.bestFor)}</p>${renderStringList(game.useCases)}</section>
       <section><h2>시작 전 준비</h2>${renderStringList(game.setup)}</section>
-      <section><h2>규칙과 승리 조건</h2>${renderStringList(game.rules)}<div class="article-callout"><strong>승리 조건</strong><p>${escapeHtml(game.winCondition)}</p></div></section>
-      <section><h2>조작 방법</h2><h3>데스크톱</h3>${renderStringList(game.controls.desktop)}<h3>모바일</h3>${renderStringList(game.controls.mobile)}</section>
+      <section id="rules"><h2>규칙과 승리 조건</h2>${renderStringList(game.rules)}<div class="article-callout"><strong>승리 조건</strong><p>${escapeHtml(game.winCondition)}</p></div></section>
+      <section id="controls"><h2>조작 방법</h2><h3>데스크톱</h3>${renderStringList(game.controls.desktop)}<h3>모바일</h3>${renderStringList(game.controls.mobile)}</section>
       <section><h2>공정성</h2>${renderStringList(game.fairness)}<p><a class="content-button" href="${sitePath('fairness/')}">전체 공정성 설명 보기</a></p></section>
       ${renderGameExperience(game)}
       ${renderGamePractice(game)}
       ${renderAdSlot()}
       <section><h2>실수하기 쉬운 점과 팁</h2>${renderStringList(game.tips)}</section>
       <section><h2>접근성과 화면 방향</h2>${renderStringList(game.accessibility)}</section>
-      <section><h2>${escapeHtml(game.title)} 자주 묻는 질문</h2>${renderFaq(game.faq)}</section>
+      <section id="questions"><h2>${escapeHtml(game.title)} 자주 묻는 질문</h2>${renderFaq(game.faq)}</section>
       <section><h2>관련 게임</h2><div class="related-grid">${related.map(renderRelatedCard).join('')}</div></section>
       <section><h2>바로 한 판 시작하기</h2><p>${escapeHtml(game.shortDescription)}</p><a class="content-button content-button--primary" href="${sitePath(`play/#game/${game.id}`)}">${escapeHtml(game.title)} 열기</a></section>
       <section class="guide-byline" aria-label="문서 작성 정보"><h2>문서 정보</h2><p>작성·운영: <a href="${sitePath('about/#operator-and-authorship')}">${escapeHtml(config.siteOperatorName || '모여PLAY 프로젝트')}</a></p><p>최초 작성: <time datetime="${escapeHtml(SITE_META.created)}">${escapeHtml(SITE_META.created)}</time> · 최종 수정: <time datetime="${escapeHtml(game.updated)}">${escapeHtml(game.updated)}</time></p><p><a href="${escapeHtml(SITE_META.repositoryUrl)}" rel="noopener noreferrer">공개 저장소에서 구현과 변경 이력 보기</a></p></section>
@@ -868,7 +875,7 @@ function renderContentPage(page, outputFile) {
           {
             id: 'all-game-guides',
             title: '8개 게임의 규칙·조작 가이드',
-            intro: '실제 화면, 한 판 따라하기, 승리 조건과 공개 회귀 테스트를 게임별로 확인하세요.',
+            intro: '게임을 고르면 판정 연습과 조작법, 실제 플레이 화면을 볼 수 있습니다.',
             groups: DISCOVERY_GROUPS,
             dataAttribute: 'data-game-guide-directory',
           },
@@ -879,7 +886,7 @@ function renderContentPage(page, outputFile) {
     { label: page.title, path: page.path },
   ])}
     <header class="article-hero"><p class="content-kicker">모여PLAY 안내</p><h1>${escapeHtml(page.heading)}</h1><p class="content-lead">${escapeHtml(page.lead)}</p></header>
-    <div class="article-body">${privacyDisclosure}${operatorDisclosure}${contact}${sections}${gameGuideDirectory}${page.effective ? `<p>시행일: <time datetime="${escapeHtml(page.effective)}">${escapeHtml(page.effective)}</time></p>` : ''}<p>최종 갱신: <time datetime="${escapeHtml(page.updated)}">${escapeHtml(page.updated)}</time></p></div>${editorialDirectory}`;
+    ${editorialDirectory}<div class="article-body">${privacyDisclosure}${operatorDisclosure}${contact}${sections}${gameGuideDirectory}${page.effective ? `<p>시행일: <time datetime="${escapeHtml(page.effective)}">${escapeHtml(page.effective)}</time></p>` : ''}<p>최종 갱신: <time datetime="${escapeHtml(page.updated)}">${escapeHtml(page.updated)}</time></p></div>`;
   return renderLayout({
     outputFile,
     activeNav: page.slug,

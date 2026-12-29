@@ -79,3 +79,21 @@ backToTop?.addEventListener('click', () => {
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
   });
 });
+
+const filters = document.querySelector<HTMLElement>('[data-game-discovery] .filters');
+if (filters) {
+  const cards = document.querySelectorAll<HTMLElement>('[data-card]');
+  const announcement = filters.nextElementSibling;
+  for (const button of filters.querySelectorAll<HTMLButtonElement>('button')) {
+    button.addEventListener('click', () => {
+      const ids = button.dataset.filter?.split(' ').filter(Boolean) ?? [];
+      for (const card of cards)
+        card.hidden = ids.length > 0 && !ids.includes(card.dataset.card ?? '');
+      for (const option of filters.querySelectorAll('button'))
+        option.setAttribute('aria-pressed', String(button === option));
+      if (announcement)
+        announcement.textContent = `${String(ids.length || cards.length)}개 게임 표시`;
+    });
+  }
+  filters.hidden = false;
+}

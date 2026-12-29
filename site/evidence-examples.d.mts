@@ -1,3 +1,4 @@
+export const OMOK_COLUMNS: readonly number[];
 export const OMOK_EXAMPLES: readonly {
   id: string;
   label: string;

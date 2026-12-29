@@ -1,4 +1,5 @@
 // Coordinates are zero-based in the engine. Public diagrams and prose use 1–15.
+export const OMOK_COLUMNS = [3, 4, 5, 6, 7, 8, 9, 10];
 export const OMOK_EXAMPLES = Object.freeze([
   {
     id: 'closed-four',

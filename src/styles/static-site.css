@@ -575,13 +575,6 @@
   margin-bottom: 0;
 }
 
-/* The existing header has two rows only between these theme breakpoints. */
-@media (min-width: 821px) and (max-width: 900px) {
-  .article-body section[id] {
-    scroll-margin-top: 72px;
-  }
-}
-
 .ad-slot {
   min-height: 120px;
   margin: 42px 0;
@@ -690,5 +683,477 @@
   .content-footer__nav a,
   .content-footer button {
     flex: 1 1 44%;
+  }
+}
+
+/* Static guides keep game controls and explanations in the same reading order. */
+.content-body .content-main {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.content-body .guide-hero {
+  padding: 12px 0 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 24%);
+  gap: 32px;
+}
+.content-body .guide-hero h1 {
+  font-size: clamp(30px, 4.2vw, 56px);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.content-body .guide-hero .content-lead {
+  font-size: clamp(16px, 1.6vw, 19px);
+  margin-bottom: 0;
+}
+.content-body .guide-hero .content-actions {
+  margin-top: 20px;
+}
+.content-body .guide-hero .guide-icon {
+  grid-row: auto;
+  width: 100%;
+  justify-self: end;
+}
+.guide-icon picture {
+  display: grid;
+  place-items: center;
+}
+.content-body .landing-hero {
+  min-height: 0;
+  padding-block: 28px 48px;
+}
+.content-body .section-block {
+  padding: 32px 0;
+}
+.lesson {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 54px);
+  align-items: center;
+  padding: clamp(18px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.lesson h2 {
+  font-size: clamp(23px, 2.4vw, 34px);
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+  text-wrap: balance;
+  margin-bottom: 14px;
+}
+.lesson p {
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.lesson .content-kicker {
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+.quick-keys {
+  display: grid;
+  gap: 5px;
+  border-left: 3px solid var(--brand-primary);
+  padding-left: 14px;
+}
+.quick-keys strong {
+  color: var(--brand-primary-dark);
+  white-space: pre-wrap;
+}
+.quick-keys span {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--brand-primary-soft);
+}
+.workbench svg {
+  width: 100%;
+  height: 170px;
+  fill: var(--ink);
+  font-weight: 800;
+}
+.workbench [data-ball] {
+  fill: #ffd447;
+  stroke: #704817;
+  stroke-width: 1.5;
+}
+.workbench [data-route],
+.workbench [data-ray] {
+  fill: none;
+  stroke: var(--brand-primary);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.workbench [data-ray] {
+  stroke-dasharray: 5 10;
+}
+.workbench [role='status'] {
+  white-space: pre-line;
+  color: var(--brand-primary-dark);
+  margin: 0;
+  font-size: 15px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.adjust {
+  display: grid;
+  gap: 10px;
+}
+/* Reserve the controls' space while modules load. Without JS, keep only the worked example. */
+@media (scripting: enabled) {
+  .workbench .adjust[hidden] {
+    display: grid !important;
+    visibility: hidden;
+  }
+  [data-game-discovery] .filters[hidden] {
+    display: flex !important;
+    visibility: hidden;
+  }
+}
+.adjust label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 750;
+  min-width: 0;
+}
+.adjust :is(input, select, textarea) {
+  accent-color: var(--brand-primary);
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+.adjust :is(select, textarea) {
+  border: 1px solid #706c65;
+  background: white;
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+.adjust textarea {
+  cursor: text;
+  resize: vertical;
+}
+.stone-line {
+  display: flex;
+  background: #f4e5c9;
+  border-radius: 12px;
+  padding: 16px 4px 8px;
+  text-align: center;
+  font-size: 13px;
+}
+.stone-line span {
+  flex: 1;
+  background: linear-gradient(#836e50, #836e50) center 13px/100% 1px no-repeat;
+}
+.stone-line b {
+  display: block;
+  width: min(26px, 6vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: 0 auto 6px;
+  border: 1px solid var(--ink);
+}
+.stone-line [data-stone='black'] {
+  background: #232322;
+}
+.stone-line [data-stone='white'] {
+  background: white;
+}
+.stone-line [data-stone='empty'] {
+  border-style: dashed;
+}
+.defense,
+.filters,
+.guide-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filters,
+.guide-jump {
+  margin: 22px 0;
+}
+.defense button,
+.filters button,
+.guide-jump a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  cursor: pointer;
+  min-height: 44px;
+  color: var(--ink);
+  background: var(--surface-raised);
+  font-weight: 750;
+  font-size: 15px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+}
+:is(.defense, .filters) button[aria-pressed='true'] {
+  background: var(--brand-primary);
+  color: white;
+}
+:is(.defense, .filters) button:hover,
+.guide-jump a:hover {
+  border-color: var(--brand-primary);
+}
+.reading-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+}
+.reading-index a {
+  display: flex;
+  gap: 16px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line-strong);
+  font-weight: 750;
+  justify-content: space-between;
+  align-items: center;
+}
+.reading-index small {
+  white-space: nowrap;
+  color: var(--brand-primary-dark);
+}
+.reading-index a:hover span,
+.editorial-guide-card h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.content-body .article-body .feature-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+}
+.content-body .article-body:not(.article-body--wide),
+.content-body .guide-media,
+.content-body .article-hero {
+  margin-inline: auto;
+}
+.content-body .guide-media {
+  max-width: 920px;
+}
+.content-body .article-body .article-source-links a,
+.content-body .article-body .content-link-list a {
+  color: var(--brand-primary-dark);
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .content-body .guide-hero {
+    grid-template-columns: minmax(0, 1fr) 130px;
+    gap: 16px;
+  }
+  .reading-index {
+    grid-template-columns: 1fr;
+  }
+  .content-body .guide-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .guide-facts .fact-card {
+    padding: 14px;
+  }
+  .guide-facts p {
+    margin: 0;
+  }
+}
+
+@media (max-width: 710px) {
+  .lesson {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .workbench {
+    padding: 12px;
+  }
+  .content-body .guide-hero {
+    display: block;
+    position: relative;
+    padding: 4px 0 24px;
+  }
+  .content-body .guide-hero .guide-icon {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 78px;
+    border-radius: 20px;
+  }
+  .content-body .guide-hero h1 {
+    margin-right: 86px;
+    min-height: 60px;
+    margin-bottom: 14px;
+  }
+  .content-body .guide-hero .content-kicker {
+    margin-right: 86px;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  .content-body .guide-hero .content-button {
+    padding-inline: 13px;
+    font-size: 15px;
+  }
+  .content-body .breadcrumb ol {
+    margin-bottom: 24px;
+  }
+  .guide-jump a,
+  .filters button {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  .content-body .landing-hero {
+    padding: 8px 0 30px;
+    gap: 12px;
+  }
+  .content-body .article-hero {
+    padding: 10px 0 20px;
+  }
+  .content-body .article-hero h1 {
+    font-size: 30px;
+    line-height: 1.25;
+  }
+  .content-body .article-hero .content-lead {
+    font-size: 16px;
+  }
+  .content-body .editorial-meta {
+    margin-top: 14px;
+    gap: 6px;
+  }
+  .editorial-meta div {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    align-items: center;
+    padding: 10px 14px;
+  }
+  .editorial-meta dt {
+    margin: 0;
+  }
+  .content-body .static-game-card {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+  }
+  .content-body .static-game-card picture {
+    grid-column: 1;
+    grid-row: 1/4;
+    width: 84px;
+    aspect-ratio: 1;
+    margin: 0;
+  }
+  .content-body .static-game-card img {
+    width: 76px;
+    height: 76px;
+  }
+  .content-body .static-game-card h3 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .content-body .static-game-card p {
+    margin: 0;
+    font-size: 14px;
+  }
+  .content-body .static-game-card .content-kicker {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  .content-body .static-game-card__links {
+    grid-column: 1/-1;
+    margin-top: 12px;
+  }
+}
+@media (min-width: 561px) and (max-width: 710px) {
+  .content-body .static-game-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+html:has(.content-body) {
+  background: #f7f3eb;
+}
+.content-body .content-site {
+  display: flow-root;
+}
+.content-body .static-game-card .content-kicker {
+  color: var(--brand-primary-dark);
+}
+@media (min-width: 821px) and (max-width: 900px) {
+  .content-body .content-site .content-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .content-body .content-site .content-nav {
+    width: auto;
+  }
+  .content-body .content-site .content-nav a {
+    padding: 0 10px;
+  }
+  .content-body .content-site .content-nav svg {
+    display: none;
+  }
+  .content-body .content-site .hero-art {
+    grid-row: auto;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .content-body .content-site .content-header {
+    position: relative;
+    top: 0;
+  }
+  .content-body .content-site .landing-hero {
+    padding-block: 4px;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .content-body .content-site .hero-art {
+    grid-row: auto;
+  }
+  .content-body .content-site .landing-hero h1 {
+    font-size: 38px;
+    margin-bottom: 8px;
+  }
+  .content-body .content-site .content-main {
+    padding-top: 12px;
+  }
+  .content-body .content-site .content-actions {
+    margin-top: 8px;
+  }
+  .content-body .content-site .content-lead {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .content-body .content-site .content-kicker {
+    margin-bottom: 6px;
+  }
+  .content-body .content-site .breadcrumb ol {
+    margin-bottom: 8px;
+  }
+}
+@media (max-width: 560px) {
+  .content-body .content-site .landing-hero {
+    padding: 6px 0 18px;
+    gap: 12px;
+  }
+  .content-body .content-site .landing-hero h1 {
+    font-size: clamp(36px, 11vw, 50px);
+    margin-bottom: 12px;
+  }
+  .content-body .content-site .guide-hero .content-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .content-body .content-site .guide-hero .content-actions a {
+    flex: 1 0 auto;
+    min-height: 48px;
+    width: auto;
   }
 }

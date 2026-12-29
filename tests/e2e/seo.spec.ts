@@ -211,7 +211,7 @@ test('구조화 데이터는 실제 사이트·게임·breadcrumb만 설명한�
     );
     expect(videoGame?.image, game).toBe(`${expectedSiteUrl}assets/og/${game}.png`);
     expect(videoGame?.genre, game).toEqual(expect.any(String));
-    expect(videoGame?.dateModified, game).toBe('2026-10-12');
+    expect(videoGame?.dateModified, game).toBe('2026-12-30');
   }
 });
 
@@ -314,8 +314,8 @@ test('콘텐츠 dateModified와 sitemap lastmod는 같은 실제 갱신일을 �
   // Content left unchanged by this review retains its previous modification date.
   expect(lastModifiedByUrl.get(`${expectedSiteUrl}terms/`)).toBe('2026-07-19');
   expect(lastModifiedByUrl.get(`${expectedSiteUrl}how-to-play/`)).toBe('2026-08-10');
-  expect(lastModifiedByUrl.get(`${expectedSiteUrl}about/`)).toBe('2026-10-12');
-  expect(lastModifiedByUrl.get(`${expectedSiteUrl}contact/`)).toBe('2026-10-12');
+  expect(lastModifiedByUrl.get(`${expectedSiteUrl}about/`)).toBe('2026-12-30');
+  expect(lastModifiedByUrl.get(`${expectedSiteUrl}contact/`)).toBe('2026-12-30');
 });
 
 test('가이드 작성 정보와 About·Contact 신뢰 안내가 방문자용 문구로 연결된다', async ({ page }) => {

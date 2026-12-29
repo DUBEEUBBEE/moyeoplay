@@ -42,7 +42,7 @@ test('eight game guides have complete and unique search content', () => {
       game.related.every((id) => ids.has(id) && id !== game.id),
       `${game.id} related`,
     );
-    assert.equal(game.updated, '2026-10-12', `${game.id} updated`);
+    assert.equal(game.updated, '2026-12-30', `${game.id} updated`);
     const experience = GAME_EXPERIENCE[game.id];
     assert.equal(experience.walkthrough.length, 4, `${game.id} walkthrough`);
     assert.equal(experience.checks.length, 3, `${game.id} checks`);
@@ -86,9 +86,9 @@ test('observed Search Console queries are represented by the matching guides', (
 });
 
 test('changed discovery pages share a truthful modification date', () => {
-  assert.equal(SITE_META.updated, '2026-10-12');
-  assert.equal(PAGE_CONTENT.root.updated, '2026-10-12');
-  assert.equal(PAGE_CONTENT.guides.updated, '2026-10-12');
+  assert.equal(SITE_META.updated, '2026-12-30');
+  assert.equal(PAGE_CONTENT.root.updated, '2026-12-30');
+  assert.equal(PAGE_CONTENT.guides.updated, '2026-12-30');
   assert.equal(PAGE_CONTENT['how-to-play'].updated, '2026-08-10');
   assert.equal(PAGE_CONTENT.fairness.updated, '2026-10-12');
 });
