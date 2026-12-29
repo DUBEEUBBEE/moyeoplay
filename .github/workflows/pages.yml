@@ -11,6 +11,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  root-profile:
+    name: Root-base and mock AdSense profiles
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Use Node.js 24 LTS
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Root-base and AdSense mock end-to-end tests
+        run: npm run test:e2e:root
+
   quality:
     name: Typecheck, lint, test, build, E2E
     runs-on: ubuntu-latest
@@ -48,9 +73,6 @@ jobs:
 
       - name: Production dependency audit
         run: npm audit --omit=dev
-
-      - name: Root-base and AdSense mock end-to-end tests
-        run: npm run test:e2e:root
 
       - name: Resolve host-agnostic deployment profile
         env:
@@ -146,7 +168,7 @@ jobs:
   deploy:
     name: Deploy GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: quality
+    needs: [quality, root-profile]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

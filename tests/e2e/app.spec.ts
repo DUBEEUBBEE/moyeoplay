@@ -134,6 +134,8 @@ test('SPA 화면 전환 뒤 키보드 포커스가 새 화면 제목으로 이�
 });
 
 test('모든 직접 hash URL에서 시작, 일시정지, 재시작을 사용할 수 있다', async ({ page }) => {
+  // One test exercises eight separate game controllers on mobile WebKit.
+  test.setTimeout(90_000);
   const errors = collectPageErrors(page);
   for (const gameId of games) {
     await page.goto(`./play/#game/${gameId}`);

@@ -175,15 +175,13 @@ test('통통 배구는 5점 매치를 실제 프레임으로 완료하고 세션
 });
 
 test('핀볼은 입력이 없어도 무승부를 반복하지 않고 2선승 매치를 완료한다', async ({ page }) => {
-  test.setTimeout(45_000);
+  test.setTimeout(120_000);
   await openGame(page, 'pinball-drop');
   await page.locator('#game-start').click();
   const dialog = page.getByRole('dialog', { name: '경기 결과' });
 
-  for (let elapsed = 0; elapsed <= 100_000; elapsed += 100) {
-    if (await dialog.isVisible()) break;
-    await page.clock.runFor(100);
-  }
+  // runFor still executes every frame. Only poll the persistent result dialog once per second.
+  await advanceUntil(page, () => dialog.isVisible(), 100_000, 1_000);
   await expect(dialog).toBeVisible();
   await expectCompletedSession(page, 'pinball-drop', 'either');
 });
